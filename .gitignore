@@ -1,0 +1,38 @@
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# Build outputs
+Source/**/obj/
+Source/**/bin/
+*.dll.config
+
+# RimWorld specific
+*.pdb
+*.cache
+*.AssemblyAttributes.cs
+*.FileListAbsolute.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+Player.log

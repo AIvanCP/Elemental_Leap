@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Base psytrainer definition for Elemental Leap abilities -->
+  <ThingDef Name="ElementalLeapPsytrainerBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>1200</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <techLevel>Archotech</techLevel>
+    <tradeability>Buyable</tradeability>
+    <destroyOnDrop>false</destroyOnDrop>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <allowedArchonexusCount>1</allowedArchonexusCount>
+    <graphicData>
+      <texPath>Things/Item/Special/Psytrainer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+  </ThingDef>
+
+  <!-- Fire Leap Psytrainer -->
+  <ThingDef ParentName="ElementalLeapPsytrainerBase">
+    <defName>Psytrainer_FireLeap</defName>
+    <label>fire leap psytrainer</label>
+    <description>A one-use super-compressed psychic data transmission device. The user holds the device to their forehead and the psychic trainer transmits the Fire Leap psycast into their mind. This ability allows the user to leap through flames to a target location, burning enemies in a radius while gaining protective fire aura.\n\nRequires psylink level 3 to use. Once used, grants the Fire Leap ability permanently.</description>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CompUseEffect_LearnAbility</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectLearnAbility">
+        <ability>FireLeap</ability>
+        <level>3</level>
+        <destroyOnUse>true</destroyOnUse>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Ice Leap Psytrainer -->
+  <ThingDef ParentName="ElementalLeapPsytrainerBase">
+    <defName>Psytrainer_IceLeap</defName>
+    <label>ice leap psytrainer</label>
+    <description>A one-use super-compressed psychic data transmission device. The user holds the device to their forehead and the psychic trainer transmits the Ice Leap psycast into their mind. This ability allows the user to leap through frost to a target location, slowing enemies in a radius while gaining protective ice aura.\n\nRequires psylink level 3 to use. Once used, grants the Ice Leap ability permanently.</description>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CompUseEffect_LearnAbility</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectLearnAbility">
+        <ability>IceLeap</ability>
+        <level>3</level>
+        <destroyOnUse>true</destroyOnUse>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Lightning Leap Psytrainer -->
+  <ThingDef ParentName="ElementalLeapPsytrainerBase">
+    <defName>Psytrainer_LightningLeap</defName>
+    <label>lightning leap psytrainer</label>
+    <description>A one-use super-compressed psychic data transmission device. The user holds the device to their forehead and the psychic trainer transmits the Lightning Leap psycast into their mind. This ability allows the user to leap through lightning to a target location, stunning enemies in a radius while gaining enhanced speed and dexterity.\n\nRequires psylink level 3 to use. Once used, grants the Lightning Leap ability permanently.</description>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CompUseEffect_LearnAbility</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectLearnAbility">
+        <ability>LightningLeap</ability>
+        <level>3</level>
+        <destroyOnUse>true</destroyOnUse>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Wind Leap Psytrainer -->
+  <ThingDef ParentName="ElementalLeapPsytrainerBase">
+    <defName>Psytrainer_WindLeap</defName>
+    <label>wind leap psytrainer</label>
+    <description>A one-use super-compressed psychic data transmission device. The user holds the device to their forehead and the psychic trainer transmits the Wind Leap psycast into their mind. This ability allows the user to leap on rushing winds to a target location, knocking back enemies in a radius while gaining enhanced dodge and combat prowess.\n\nRequires psylink level 3 to use. Once used, grants the Wind Leap ability permanently.</description>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CompUseEffect_LearnAbility</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectLearnAbility">
+        <ability>WindLeap</ability>
+        <level>3</level>
+        <destroyOnUse>true</destroyOnUse>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Earth Leap Psytrainer -->
+  <ThingDef ParentName="ElementalLeapPsytrainerBase">
+    <defName>Psytrainer_EarthLeap</defName>
+    <label>earth leap psytrainer</label>
+    <description>A one-use super-compressed psychic data transmission device. The user holds the device to their forehead and the psychic trainer transmits the Earth Leap psycast into their mind. This ability allows the user to leap with tremendous force to a target location, rupturing the ground and knocking down enemies while gaining stone-like resilience.\n\nRequires psylink level 3 to use. Once used, grants the Earth Leap ability permanently.</description>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CompUseEffect_LearnAbility</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectLearnAbility">
+        <ability>EarthLeap</ability>
+        <level>3</level>
+        <destroyOnUse>true</destroyOnUse>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Void Leap Psytrainer -->
+  <ThingDef ParentName="ElementalLeapPsytrainerBase">
+    <defName>Psytrainer_VoidLeap</defName>
+    <label>void leap psytrainer</label>
+    <description>A one-use super-compressed psychic data transmission device. The user holds the device to their forehead and the psychic trainer transmits the Void Leap psycast into their mind. This ability allows the user to leap through void energy to a target location, draining the souls of enemies in a radius while gaining enhanced psychic power.\n\nRequires psylink level 3 to use. Once used, grants the Void Leap ability permanently.</description>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CompUseEffect_LearnAbility</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectLearnAbility">
+        <ability>VoidLeap</ability>
+        <level>3</level>
+        <destroyOnUse>true</destroyOnUse>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

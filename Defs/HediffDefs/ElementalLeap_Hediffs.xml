@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== FIRE LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster Buff: Fire Leap -->
+  <HediffDef>
+    <defName>FireLeapBuff</defName>
+    <label>fire leap aura</label>
+    <description>Surrounded by flames, gaining damage resistance. The fire does not harm the caster or allies.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.4, 0.1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(1.0, 0.3, 0.1, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <IncomingDamageFactor>-0.10</IncomingDamageFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Enemy Debuff: Fire Leap Burn -->
+  <HediffDef>
+    <defName>FireLeapBurn</defName>
+    <label>elemental burn</label>
+    <description>Burning from elemental fire. Takes damage over time.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.2, 0.0)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_DamageOverTime">
+        <damageDef>Flame</damageDef>
+        <damageAmount>5</damageAmount>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.05</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== ICE LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster Buff: Ice Leap -->
+  <HediffDef>
+    <defName>IceLeapBuff</defName>
+    <label>ice leap aura</label>
+    <description>Surrounded by frost, gaining damage resistance and immunity to slowing effects.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.4, 0.7, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(0.5, 0.8, 1.0, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <IncomingDamageFactor>-0.10</IncomingDamageFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Enemy Debuff: Ice Leap Slow -->
+  <HediffDef>
+    <defName>IceLeapSlow</defName>
+    <label>frozen</label>
+    <description>Movement severely slowed by elemental ice.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.3, 0.5, 0.8)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.60</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== LIGHTNING LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster Buff: Lightning Leap -->
+  <HediffDef>
+    <defName>LightningLeapBuff</defName>
+    <label>lightning leap aura</label>
+    <description>Crackling with electricity, gaining enhanced movement and manipulation.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.9, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(0.8, 0.9, 1.0, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.20</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Enemy Debuff: Lightning Leap Shock -->
+  <HediffDef>
+    <defName>LightningLeapShock</defName>
+    <label>shocked</label>
+    <description>Suffering from electrical shock. Movement and consciousness reduced.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.9, 0.5)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.10</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.20</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== WIND LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster Buff: Wind Leap -->
+  <HediffDef>
+    <defName>WindLeapBuff</defName>
+    <label>wind leap aura</label>
+    <description>Surrounded by rushing wind, gaining enhanced dodge and attack speed.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.9, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(0.8, 0.9, 0.8, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDodgeChance>15</MeleeDodgeChance>
+          <MeleeHitChance>10</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Enemy Debuff: Wind Leap Stagger -->
+  <HediffDef>
+    <defName>WindLeapStagger</defName>
+    <label>staggered</label>
+    <description>Staggered by powerful winds. Movement and accuracy reduced.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.7, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.30</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MeleeHitChance>-15</MeleeHitChance>
+          <ShootingAccuracyPawn>-0.15</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== EARTH LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster Buff: Earth Leap -->
+  <HediffDef>
+    <defName>EarthLeapBuff</defName>
+    <label>earth leap aura</label>
+    <description>Reinforced by earth, gaining enhanced armor and stability.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.5, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(0.7, 0.6, 0.4, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+          <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Enemy Debuff: Earth Leap Knockdown -->
+  <HediffDef>
+    <defName>EarthLeapKnockdown</defName>
+    <label>earth shaken</label>
+    <description>Shaken by the earth rupture. Movement and consciousness reduced.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 0.4, 0.2)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.40</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.10</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== VOID LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster Buff: Void Leap -->
+  <HediffDef>
+    <defName>VoidLeapBuff</defName>
+    <label>void leap aura</label>
+    <description>Enveloped in void energy, gaining lifesteal and enhanced psychic sensitivity.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 0.2, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(0.5, 0.2, 0.7, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PsychicSensitivity>0.20</PsychicSensitivity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Enemy Debuff: Void Leap Drain -->
+  <HediffDef>
+    <defName>VoidLeapDrain</defName>
+    <label>soul drained</label>
+    <description>Soul being drained by void energy. Consciousness and movement severely reduced.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.4, 0.1, 0.5)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.10</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.30</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== INTERNAL HEDIFFS ==================== -->
+  
+  <!-- Pending Leap Impact: Triggers AoE effects when pawn lands -->
+  <HediffDef>
+    <defName>PendingLeapImpact</defName>
+    <label>leap in progress</label>
+    <description>In mid-air leap. Will trigger elemental impact on landing.</description>
+    <hediffClass>ElementalLeap.Hediff_PendingLeapImpact</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <!-- ==================== SOLAR LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster/Ally Buff: Solar Leap -->
+  <HediffDef>
+    <defName>SolarLeapBuff</defName>
+    <label>solar radiance</label>
+    <description>Empowered by brilliant solar energy, gaining enhanced damage resistance, movement speed, and manipulation. A superior combination of fire and lightning energies.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.9, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(1.0, 0.85, 0.4, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <IncomingDamageFactor>-0.15</IncomingDamageFactor>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.25</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.20</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Enemy Debuff: Solar Leap Burn -->
+  <HediffDef>
+    <defName>SolarLeapBurn</defName>
+    <label>radiant burn</label>
+    <description>Suffering from intense radiant burns. Takes damage over time from overwhelming solar energy.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.5, 0.0)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_DamageOverTime">
+        <damageDef>Flame</damageDef>
+        <damageAmount>7</damageAmount>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== POISON LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster Buff: Poison Leap -->
+  <HediffDef>
+    <defName>PoisonLeapBuff</defName>
+    <label>toxic aegis</label>
+    <description>Protected by a toxic aura, gaining enhanced dodge chance and resistance to toxins.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.3, 0.9, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(0.4, 0.9, 0.4, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDodgeChance>12</MeleeDodgeChance>
+          <ToxicEnvironmentResistance>0.5</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Enemy Debuff: Poison Leap Poison -->
+  <HediffDef>
+    <defName>PoisonLeapPoison</defName>
+    <label>toxic poisoning</label>
+    <description>Poisoned by elemental toxins. Suffering damage over time and reduced movement.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.2, 0.7, 0.2)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_DamageOverTime">
+        <damageDef>ToxGas</damageDef>
+        <damageAmount>4</damageAmount>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>0.05</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.25</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== HEALING LEAP HEDIFFS ==================== -->
+  
+  <!-- Caster/Ally Buff: Healing Leap -->
+  <HediffDef>
+    <defName>HealingLeapBuff</defName>
+    <label>restorative aura</label>
+    <description>Empowered by restorative energy, gaining enhanced consciousness, movement, and damage resistance. Feels refreshed and invigorated.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 1.0, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480</disappearsAfterTicks>
+      </li>
+      <li Class="ElementalLeap.HediffCompProperties_ElementalLeapVisuals">
+        <moteDef>Mote_FireGlow</moteDef>
+        <moteColor>(0.6, 1.0, 0.8, 1.0)</moteColor>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <IncomingDamageFactor>-0.10</IncomingDamageFactor>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.10</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

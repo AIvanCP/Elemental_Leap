@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Elemental Leap Psytrainer Reward Pool -->
+  <!-- This makes psytrainers appear as quest rewards -->
+  
+  <ThingSetMakerDef>
+    <defName>Reward_ElementalLeapPsytrainers</defName>
+    <root Class="ThingSetMaker_MarketValue">
+      <fixedParams>
+        <filter>
+          <thingDefs>
+            <li>Psytrainer_FireLeap</li>
+            <li>Psytrainer_IceLeap</li>
+            <li>Psytrainer_LightningLeap</li>
+            <li>Psytrainer_WindLeap</li>
+            <li>Psytrainer_EarthLeap</li>
+            <li>Psytrainer_VoidLeap</li>
+          </thingDefs>
+        </filter>
+      </fixedParams>
+    </root>
+  </ThingSetMakerDef>
+
+  <!-- Add to standard item stash rewards -->
+  <SitePartDef>
+    <defName>ItemStash_ElementalLeapPsytrainers</defName>
+    <label>hidden psytrainer cache</label>
+    <description>A secret cache containing rare elemental psytrainers.</description>
+    <workerClass>SitePartWorker_ItemStash</workerClass>
+    <tags>
+      <li>Valuable</li>
+    </tags>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/ItemStash</expandingIconTexture>
+  </SitePartDef>
+
+</Defs>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Add Fire Leap psytrainer to Exotic Goods Traders (Orbital) -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>Defs/TraderKindDef[defName="Orbital_ExoticGoods"]</xpath>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Orbital_ExoticGoods"]/stockGenerators</xpath>
+        <value>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_FireLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_IceLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_LightningLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_WindLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_EarthLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_VoidLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <!-- Add to Outlander Exotic Goods Traders -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]</xpath>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+        <value>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_FireLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_IceLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_LightningLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_WindLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_EarthLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_VoidLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <!-- Add to Empire General Traders -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]</xpath>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+        <value>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_FireLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_IceLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_LightningLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_WindLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_EarthLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>Psytrainer_VoidLeap</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+</Patch>

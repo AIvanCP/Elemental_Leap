@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Elemental Leap Psycasts</name>
+  <author>AIvanCP</author>
+  <packageId>AIvanCP.elementalleap</packageId>
+  <description>Adds nine elemental leap abilities - Fire, Ice, Lightning, Wind, Earth, Void, Solar, Poison, and Healing. Each allows the caster to jump to a target location and unleash elemental effects.
+
+Fire Leap: Flames and burning damage
+Ice Leap: Frost and movement slow
+Lightning Leap: Electric shock and stun
+Wind Leap: Shockwave and knockback
+Earth Leap: Ground rupture and knockdown
+Void Leap: Soul drain and consciousness reduction
+Solar Leap: Radiant burst with fire and lightning (Level 4)
+Poison Leap: Toxic cloud and poison damage
+Healing Leap: Restorative wave that heals allies
+
+Features:
+• Minimum and maximum range indicators when targeting
+• AoE damage radius visualization at target location
+• Enhanced tooltips showing range and AoE information
+• Friendly pawns are immune to harmful effects
+• Can be acquired through psytrainers from traders and quest rewards
+
+Requires Royalty DLC.</description>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modVersion>1.1</modVersion>
+  <url>https://github.com/AIvanCP/ElementLeap</url>
+  <modDependencies>
+    <li>
+      <packageId>ludeon.rimworld.royalty</packageId>
+      <displayName>Royalty</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2202706853</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>ludeon.rimworld</li>
+    <li>ludeon.rimworld.royalty</li>
+    <li>VanillaPsycastsExpanded</li>
+  </loadAfter>
+</ModMetaData>

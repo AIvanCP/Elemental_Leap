@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Add Elemental Leap psytrainers to standard Psytrainer reward pool -->
+  <!-- Note: This patch may not work if Reward_Psytrainer structure differs in your RimWorld version -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingSetMakerDef[defName="Reward_Psytrainer"]/root/fixedParams/filter/thingDefs</xpath>
+        <value>
+          <li>Psytrainer_FireLeap</li>
+          <li>Psytrainer_IceLeap</li>
+          <li>Psytrainer_LightningLeap</li>
+          <li>Psytrainer_WindLeap</li>
+          <li>Psytrainer_EarthLeap</li>
+          <li>Psytrainer_VoidLeap</li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+</Patch>

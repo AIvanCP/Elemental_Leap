@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== FIRE LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>FireLeap</defName>
+    <label>fire leap</label>
+    <description>The caster leaps through the air to a target location, landing in a burst of flames. Upon impact, enemies within radius are burned and take fire damage over time, while the caster gains temporary damage resistance. Flames circle the caster for the duration.\n\nFriendly pawns and structures are immune to the fire.</description>
+    <iconPath>UI/Abilities/FireLeap</iconPath>
+    <level>3</level>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.04</Ability_PsyfocusCost>
+      <Ability_EntropyGain>25</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>fire leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>6</aoeRadius>
+        <impactDamageDef>Flame</impactDamageDef>
+        <impactDamage>15</impactDamage>
+        <casterHediff>FireLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <enemyHediff>FireLeapBurn</enemyHediff>
+        <enemyHediffSeverity>1</enemyHediffSeverity>
+        <explosionColor>(1.0, 0.4, 0.1, 1.0)</explosionColor>
+        <persistentMoteCount>15</persistentMoteCount>
+        <visualEffectDuration>480</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+        <sound>PsycastPsychicEffect</sound>
+      </li></comps>
+  </AbilityDef>
+
+  <!-- ==================== ICE LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>IceLeap</defName>
+    <label>ice leap</label>
+    <description>The caster leaps through the air to a target location, landing in a burst of frost. Upon impact, enemies within radius are slowed dramatically for 8 seconds, while the caster gains damage resistance and immunity to slowing effects.\n\nFriendly pawns are immune to the freezing effect.</description>
+    <iconPath>UI/Abilities/IceLeap</iconPath>
+    <level>3</level>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.04</Ability_PsyfocusCost>
+      <Ability_EntropyGain>25</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>ice leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>6</aoeRadius>
+        <impactDamageDef>Frostbite</impactDamageDef>
+        <impactDamage>10</impactDamage>
+        <casterHediff>IceLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <enemyHediff>IceLeapSlow</enemyHediff>
+        <enemyHediffSeverity>1</enemyHediffSeverity>
+        <explosionColor>(0.4, 0.7, 1.0, 1.0)</explosionColor>
+        <persistentMoteCount>12</persistentMoteCount>
+        <visualEffectDuration>480</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+      </li></comps>
+  </AbilityDef>
+
+  <!-- ==================== LIGHTNING LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>LightningLeap</defName>
+    <label>lightning leap</label>
+    <description>The caster leaps through the air to a target location, landing in a burst of electricity. Upon impact, enemies within radius are stunned for 1 second and shocked, while the caster gains enhanced movement speed and manipulation.\n\nFriendly pawns are immune to the shock.</description>
+    <iconPath>UI/Abilities/LightningLeap</iconPath>
+    <level>3</level>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.04</Ability_PsyfocusCost>
+      <Ability_EntropyGain>25</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>lightning leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>6</aoeRadius>
+        <impactDamageDef>EMP</impactDamageDef>
+        <impactDamage>20</impactDamage>
+        <casterHediff>LightningLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <enemyHediff>LightningLeapShock</enemyHediff>
+        <enemyHediffSeverity>1</enemyHediffSeverity>
+        <stunDuration>60</stunDuration>
+        <explosionColor>(0.8, 0.9, 1.0, 1.0)</explosionColor>
+        <persistentMoteCount>20</persistentMoteCount>
+        <visualEffectDuration>480</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+      </li></comps>
+  </AbilityDef>
+
+  <!-- ==================== WIND LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>WindLeap</defName>
+    <label>wind leap</label>
+    <description>The caster leaps through the air to a target location, landing with a powerful shockwave. Upon impact, enemies within radius are knocked back and staggered, while the caster gains enhanced dodge chance and attack speed.\n\nFriendly pawns are immune to the knockback.</description>
+    <iconPath>UI/Abilities/WindLeap</iconPath>
+    <level>3</level>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.04</Ability_PsyfocusCost>
+      <Ability_EntropyGain>25</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>wind leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>6</aoeRadius>
+        <impactDamageDef>Blunt</impactDamageDef>
+        <impactDamage>12</impactDamage>
+        <casterHediff>WindLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <enemyHediff>WindLeapStagger</enemyHediff>
+        <enemyHediffSeverity>1</enemyHediffSeverity>
+        <shouldKnockback>true</shouldKnockback>
+        <explosionColor>(0.8, 0.9, 0.8, 1.0)</explosionColor>
+        <persistentMoteCount>15</persistentMoteCount>
+        <visualEffectDuration>480</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+      </li></comps>
+  </AbilityDef>
+
+  <!-- ==================== EARTH LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>EarthLeap</defName>
+    <label>earth leap</label>
+    <description>The caster leaps through the air to a target location, landing with tremendous force that ruptures the ground. Upon impact, enemies within radius are knocked down for 1 second, while the caster gains enhanced armor and stability.\n\nFriendly pawns are immune to the ground rupture.</description>
+    <iconPath>UI/Abilities/EarthLeap</iconPath>
+    <level>3</level>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.04</Ability_PsyfocusCost>
+      <Ability_EntropyGain>25</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>earth leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>6</aoeRadius>
+        <impactDamageDef>Blunt</impactDamageDef>
+        <impactDamage>18</impactDamage>
+        <casterHediff>EarthLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <enemyHediff>EarthLeapKnockdown</enemyHediff>
+        <enemyHediffSeverity>1</enemyHediffSeverity>
+        <shouldKnockdown>true</shouldKnockdown>
+        <explosionColor>(0.6, 0.5, 0.3, 1.0)</explosionColor>
+        <persistentMoteCount>10</persistentMoteCount>
+        <visualEffectDuration>480</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+      </li></comps>
+  </AbilityDef>
+
+  <!-- ==================== VOID LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>VoidLeap</defName>
+    <label>void leap</label>
+    <description>The caster leaps through the air to a target location, landing within a vortex of void energy. Upon impact, enemies within radius suffer consciousness reduction and movement speed penalty, while the caster gains a lifesteal aura and enhanced psychic sensitivity.\n\nFriendly pawns are immune to the void drain.</description>
+    <iconPath>UI/Abilities/VoidLeap</iconPath>
+    <level>3</level>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.04</Ability_PsyfocusCost>
+      <Ability_EntropyGain>25</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>void leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>6</aoeRadius>
+        <impactDamageDef>Psychic</impactDamageDef>
+        <impactDamage>15</impactDamage>
+        <casterHediff>VoidLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <enemyHediff>VoidLeapDrain</enemyHediff>
+        <enemyHediffSeverity>1</enemyHediffSeverity>
+        <explosionColor>(0.5, 0.2, 0.6, 1.0)</explosionColor>
+        <persistentMoteCount>18</persistentMoteCount>
+        <visualEffectDuration>480</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+      </li></comps>
+  </AbilityDef>
+
+  <!-- ==================== SOLAR LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>SolarLeap</defName>
+    <label>solar leap</label>
+    <description>The caster leaps through the air to a target location, landing in a brilliant radiant burst. Upon impact, enemies within radius are burned and stunned by overwhelming light, taking both fire and energy damage over time. The caster gains enhanced damage resistance, movement speed, and manipulation.\n\nThis is an upgraded version combining fire and lightning properties with greater power.\n\nFriendly pawns are immune to the radiant burst.</description>
+    <iconPath>UI/Abilities/SolarLeap</iconPath>
+    <level>4</level>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.06</Ability_PsyfocusCost>
+      <Ability_EntropyGain>35</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>solar leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.6</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>7</aoeRadius>
+        <impactDamageDef>Flame</impactDamageDef>
+        <impactDamage>22</impactDamage>
+        <casterHediff>SolarLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <enemyHediff>SolarLeapBurn</enemyHediff>
+        <enemyHediffSeverity>1</enemyHediffSeverity>
+        <stunDuration>90</stunDuration>
+        <explosionColor>(1.0, 0.9, 0.5, 1.0)</explosionColor>
+        <persistentMoteCount>25</persistentMoteCount>
+        <visualEffectDuration>600</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+        <sound>PsycastPsychicEffect</sound>
+      </li></comps>
+  </AbilityDef>
+
+  <!-- ==================== POISON LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PoisonLeap</defName>
+    <label>poison leap</label>
+    <description>The caster leaps through the air to a target location, landing in a toxic cloud. Upon impact, enemies within radius are poisoned, suffering damage over time and reduced movement. The caster gains enhanced dodge chance and toxic resistance.\n\nFriendly pawns are immune to the poison.</description>
+    <iconPath>UI/Abilities/PoisonLeap</iconPath>
+    <level>3</level>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.04</Ability_PsyfocusCost>
+      <Ability_EntropyGain>25</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>poison leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>5</aoeRadius>
+        <impactDamageDef>ToxGas</impactDamageDef>
+        <impactDamage>8</impactDamage>
+        <casterHediff>PoisonLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <enemyHediff>PoisonLeapPoison</enemyHediff>
+        <enemyHediffSeverity>1</enemyHediffSeverity>
+        <explosionColor>(0.3, 0.8, 0.3, 1.0)</explosionColor>
+        <persistentMoteCount>18</persistentMoteCount>
+        <visualEffectDuration>480</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+      </li></comps>
+  </AbilityDef>
+
+  <!-- ==================== HEALING LEAP ==================== -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>HealingLeap</defName>
+    <label>healing leap</label>
+    <description>The caster leaps through the air to a target location, landing in a wave of restorative energy. Upon impact, all friendly pawns within radius are healed and gain temporary buffs to consciousness, movement, and damage resistance. Does not affect enemies.\n\nThis ability is purely supportive and deals no damage.</description>
+    <iconPath>UI/Abilities/HealingLeap</iconPath>
+    <level>3</level>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <ai_SearchAOEForTargets>false</ai_SearchAOEForTargets>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <showGizmoOnWorldView>false</showGizmoOnWorldView>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <statBases>
+      <Ability_Duration>0</Ability_Duration>
+      <Ability_PsyfocusCost>0.05</Ability_PsyfocusCost>
+      <Ability_EntropyGain>20</Ability_EntropyGain>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>healing leap</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <range>24.9</range>
+      <minRange>5</minRange>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ElementalLeap.CompProperties_AbilityElementalLeap">
+        <aoeRadius>6</aoeRadius>
+        <impactDamageDef>Flame</impactDamageDef>
+        <impactDamage>0</impactDamage>
+        <healAmount>20</healAmount>
+        <healsAllies>true</healsAllies>
+        <casterHediff>HealingLeapBuff</casterHediff>
+        <casterHediffSeverity>1</casterHediffSeverity>
+        <allyHediff>HealingLeapBuff</allyHediff>
+        <allyHediffSeverity>1</allyHediffSeverity>
+        <explosionColor>(0.5, 1.0, 0.7, 1.0)</explosionColor>
+        <persistentMoteCount>20</persistentMoteCount>
+        <visualEffectDuration>480</visualEffectDuration>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastAreaEffect</fleckDef>
+      </li></comps>
+  </AbilityDef>
+
+</Defs>
+
+
